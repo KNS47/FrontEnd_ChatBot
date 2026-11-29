@@ -248,12 +248,17 @@ body {
 .msg-row.user .msg-avatar { display: none; }
 .msg-row.no-avatar .msg-avatar { visibility: hidden; }
 
+.message-content { display: flex; flex-direction: column; min-width: 0; max-width: 72%; }
+.msg-row.user .message-content { align-items: flex-end; }
+.msg-row.user .bubble { white-space: pre-wrap; }
+.bubble img { max-width: 100%; height: auto; }
+.bubble pre, .message-table { max-width: 100%; overflow-x: auto; }
 .bubble {
     max-width: 100%; padding: 11px 15px;
     width: fit-content;
     border-radius: 16px;
     font-size: 14px; line-height: 1.65;
-    word-break: break-word; position: relative;
+    overflow-wrap: anywhere; position: relative;
 }
 .msg-row.bot .bubble {
     background: var(--surface); color: var(--ink);
@@ -374,13 +379,15 @@ body {
     box-shadow: 0 0 0 3px rgba(35,74,128,.1);
     background: var(--surface);
 }
-.input-wrap input {
+.input-wrap textarea {
     flex: 1; border: none; background: transparent;
     padding: 12px 0;
     font-family: "Sarabun", sans-serif; font-size: 14px; color: var(--ink);
     outline: none; min-width: 0;
+    width: 100%; resize: none; field-sizing: content; max-height: 7em;
+    line-height: 1.5; overflow-y: auto;
 }
-.input-wrap input::placeholder { color: var(--ink-muted); }
+.input-wrap textarea::placeholder { color: var(--ink-muted); }
 .btn-send {
     width: 44px; height: 44px; border-radius: 50%; border: none;
     background: var(--jade);
@@ -431,20 +438,21 @@ body {
 @media (max-width: 768px) {
     .app { border-radius: 0; }
     .chat-container { margin-left: 0 !important; }
-    .bubble { max-width: 82%; }
+    .message-content { max-width: calc(100% - 38px); }
+    .msg-row.user .message-content { max-width: 95%; }
+    .input-wrap textarea { font-size: 16px; }
     .chat-body { padding: 16px 14px; }
     .quick-actions { padding: 8px 12px; gap: 6px; }
     .quick-actions button { padding: 9px 10px; font-size: 12.5px; }
 }
 @media (max-width: 380px) {
     .quick-actions { grid-template-columns: 1fr; }
-    .bubble { max-width: 88%; }
 }
 
 :focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; }
 .toggle-sidebar, .btn-send, .cookie-actions button { min-width: 44px; min-height: 44px; }
 .input-wrap { min-width: 0; }
-.input-wrap input { min-width: 0; }
+.input-wrap textarea { min-width: 0; }
 .cookie-actions { flex-wrap: wrap; }
 @media (max-width: 380px) {
     .chat-header { gap: 8px; padding-inline: 12px; }

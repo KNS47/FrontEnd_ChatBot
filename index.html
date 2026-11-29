@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="chat.css?v=20261129-actions">
+    <link rel="stylesheet" href="chat.css?v=20261129-wrap">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
@@ -91,7 +91,7 @@
 
         <div class="chat-footer">
             <div class="input-wrap">
-                <input id="msg" placeholder="พิมพ์ข้อความของคุณ..." onkeydown="if(event.key==='Enter') send()">
+                <textarea id="msg" rows="1" aria-label="ข้อความของคุณ" placeholder="พิมพ์ข้อความของคุณ..."></textarea>
             </div>
             <button class="btn-send" onclick="send()" aria-label="ส่ง"><svg class="ui-icon" aria-hidden="true"><use href="#icon-send"></use></svg></button>
         </div>
@@ -136,8 +136,7 @@
         avatar.appendChild(document.querySelector(".header-avatar .ui-icon").cloneNode(true));
 
         const col = document.createElement("div");
-        col.style.cssText = "display:flex;flex-direction:column;max-width:72%";
-        if (sender === "user") col.style.alignItems = "flex-end";
+        col.className = "message-content";
 
         const bubble = document.createElement("div");
         bubble.className = "bubble";
@@ -146,6 +145,15 @@
             bubble.querySelectorAll("a").forEach(a => {
                 a.target = "_blank";
                 a.rel = "noopener noreferrer";
+            });
+            bubble.querySelectorAll("table").forEach(table => {
+                const scroll = document.createElement("div");
+                scroll.className = "message-table";
+                scroll.tabIndex = 0;
+                scroll.setAttribute("role", "region");
+                scroll.setAttribute("aria-label", "ตารางในคำตอบ เลื่อนแนวนอนเพื่อดูข้อมูล");
+                table.replaceWith(scroll);
+                scroll.append(table);
             });
             addOfficeActions(bubble, text || "");
         } else {
@@ -276,6 +284,13 @@
             sendButton.disabled = false;
         }
     }
+
+    document.getElementById("msg").addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            send();
+        }
+    });
 
     function send() {
         const input = document.getElementById("msg");
