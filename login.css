@@ -385,3 +385,13 @@ html, body {
     .card { padding: 24px 20px; }
     .card-header { margin-bottom: 24px; }
 }
+
+.login-icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.login-icon {
+  width: 1.15em; height: 1.15em; flex-shrink: 0; vertical-align: middle;
+  fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
+}
+.logo-wrap .login-icon { width: 27px; height: 27px; }
+.toggle-pw { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.form-input { padding-right: 48px; }
