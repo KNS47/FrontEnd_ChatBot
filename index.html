@@ -7,17 +7,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="chat.css?v=20261129-actions">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
+<svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-civic" viewBox="0 0 24 24"><path d="M3 9h18L12 4 3 9Zm2 11h14M7 10v7m5-7v7m5-7v7M4 17h16"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h.01m3 0h.01m3 0h.01"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M8 4h6l4 4v12H6V4h2Zm6 0v5h4m-9 4h6m-6 3h6"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="m8 4 3 4-2 2a10 10 0 0 0 5 5l2-2 4 3-1 4C11 21 3 13 4 5l4-1Z"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 9a2 2 0 1 1 3 2c-1 .5-1 1-1 2m0 3h.01"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="m3 10 17-6-6 17-3-8-8-3Zm8 3 9-9"/></symbol>
+</svg>
+
 
 <div class="app">
 
     <!-- ── Sidebar ── -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-emblem">
-            <div class="emblem-seal">🏛️</div>
+            <div class="emblem-seal"><svg class="ui-icon" aria-hidden="true"><use href="#icon-civic"></use></svg></div>
             <div class="emblem-name">เทศบาลเมืองศิลา</div>
             <div class="emblem-sub">อำเภอเมือง จังหวัดขอนแก่น</div>
         </div>
@@ -25,7 +37,7 @@
         <div class="sidebar-body">
             <div class="s-label">ผู้ช่วยช่วยคุณได้เรื่อง</div>
             <div class="info-card">
-                <div class="ic-title">📋 บริการของเทศบาล</div>
+                <div class="ic-title"><svg class="ui-icon" aria-hidden="true"><use href="#icon-file"></use></svg> บริการของเทศบาล</div>
                 <p>• ข้อมูลบริการและสวัสดิการ</p>
                 <p>• ขั้นตอนการติดต่อหน่วยงาน</p>
                 <p>• ข่าวสารและกิจกรรม</p>
@@ -33,13 +45,13 @@
             </div>
             <div class="s-label">ติดต่อโดยตรง</div>
             <div class="contact-card info-card">
-                <div class="ic-title">📞 ติดต่อเทศบาล</div>
+                <div class="ic-title"><svg class="ui-icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ติดต่อเทศบาล</div>
                 <p>โทร: <a href="tel:043246505">043-246505</a> หรือ <a href="tel:043246506">043-246506</a></p>
                 <p style="margin-top:6px;">เว็บไซต์: <a href="https://www.sila-kk.go.th/" target="_blank">www.sila-kk.go.th</a></p>
             </div>
         </div>
         <div class="sidebar-footer">
-            <button class="admin-btn" onclick="window.location.href='login.html'">🔐 เข้าสู่ระบบ Admin</button>
+            <button class="admin-btn" onclick="window.location.href='login.html'"><svg class="ui-icon" aria-hidden="true"><use href="#icon-lock"></use></svg> สำหรับเจ้าหน้าที่</button>
         </div>
     </aside>
 
@@ -50,43 +62,38 @@
     <main class="chat-container">
 
         <div class="chat-header">
-            <button class="toggle-sidebar" onclick="toggleSidebar()" aria-label="เปิด/ปิดเมนู">☰</button>
-            <div class="header-avatar">🤖</div>
+            <button class="toggle-sidebar" onclick="toggleSidebar()" aria-label="เปิด/ปิดเมนู"><svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
+            <div class="header-avatar"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chat"></use></svg></div>
             <div class="header-info">
                 <div class="header-name">ผู้ช่วยเทศบาลเมืองศิลา</div>
-                <div class="header-status"><span class="pulse"></span>ออนไลน์ · พร้อมให้บริการ</div>
+                <div class="header-status">ข้อมูลบริการและช่องทางติดต่อ</div>
             </div>
         </div>
 
         <div class="chat-body" id="chat">
             <div class="date-divider">วันนี้</div>
-            <div class="welcome-chip">🙏 ยินดีต้อนรับสู่บริการแชทบอท เทศบาลเมืองศิลา</div>
-        </div>
-
-        <div id="complaintForm" class="complaint-form" style="display:none;">
-            <h4>📄 แบบฟอร์มแจ้งเรื่องร้องเรียน</h4>
-            <input id="issue" placeholder="หัวข้อปัญหา *">
-            <input id="location" placeholder="สถานที่เกิดเหตุ">
-            <textarea id="detail" rows="2" placeholder="รายละเอียดเพิ่มเติม"></textarea>
-            <button class="submit-btn" onclick="submitComplaint()">✅ ส่งเรื่องร้องเรียน</button>
+            <section class="welcome-chip">
+                <h1>สอบถามเทศบาลเมืองศิลา</h1>
+                <p>พิมพ์คำถามเกี่ยวกับบริการ หรือเลือกหัวข้อจากเมนูด่วนด้านล่าง</p>
+            </section>
         </div>
 
         <div class="toggle-quick">
-            <button onclick="toggleQuick()" id="toggleQuickBtn">⬆ แสดงเมนูด่วน</button>
+            <button onclick="toggleQuick()" id="toggleQuickBtn" aria-controls="quickActions" aria-expanded="false"><span>แสดงเมนูด่วน</span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></button>
         </div>
 
         <div class="quick-actions" id="quickActions" style="display:none;">
-            <button onclick="quickSend('แจ้งเรื่องร้องเรียน')">📄 แจ้งเรื่องร้องเรียน</button>
-            <button onclick="quickSend('ขอคำปรึกษา')">❓ ขอคำปรึกษา</button>
-            <button onclick="quickSend('ข้อมูลเทศบาล')">🏢 ข้อมูลเทศบาล</button>
-            <button onclick="quickSend('ติดต่อเทศบาล')">📞 ติดต่อเทศบาล</button>
+            <a class="quick-link" href="https://www.sila-kk.go.th/link.php?menuid=11" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="#icon-file"></use></svg> แจ้งเรื่องร้องเรียน</a>
+            <button onclick="quickSend('ขอคำปรึกษา')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-help"></use></svg> ขอคำปรึกษา</button>
+            <button onclick="quickSend('ข้อมูลเทศบาล')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-civic"></use></svg> ข้อมูลเทศบาล</button>
+            <button onclick="quickSend('ติดต่อเทศบาล')"><svg class="ui-icon" aria-hidden="true"><use href="#icon-phone"></use></svg> ติดต่อเทศบาล</button>
         </div>
 
         <div class="chat-footer">
             <div class="input-wrap">
                 <input id="msg" placeholder="พิมพ์ข้อความของคุณ..." onkeydown="if(event.key==='Enter') send()">
             </div>
-            <button class="btn-send" onclick="send()" aria-label="ส่ง">➤</button>
+            <button class="btn-send" onclick="send()" aria-label="ส่ง"><svg class="ui-icon" aria-hidden="true"><use href="#icon-send"></use></svg></button>
         </div>
 
     </main>
@@ -95,7 +102,7 @@
 <!-- Cookie Banner -->
 <div id="cookieBanner" class="cookie-banner" style="display:none;">
     <div class="cookie-inner">
-        <p>🍪 เว็บไซต์นี้ใช้คุกกี้เพื่อเก็บประวัติการสนทนา เพื่อประสบการณ์ที่ต่อเนื่องและดีขึ้น</p>
+        <p>ต้องการเก็บประวัติการสนทนาไว้กลับมาอ่านภายหลังไหม?</p>
         <div class="cookie-actions">
             <button class="btn-decline" onclick="declineCookies()">ปฏิเสธ</button>
             <button class="btn-accept" onclick="acceptCookies()">ยินยอม</button>
@@ -126,7 +133,7 @@
 
         const avatar = document.createElement("div");
         avatar.className = "msg-avatar";
-        avatar.textContent = "🤖";
+        avatar.appendChild(document.querySelector(".header-avatar .ui-icon").cloneNode(true));
 
         const col = document.createElement("div");
         col.style.cssText = "display:flex;flex-direction:column;max-width:72%";
@@ -140,6 +147,7 @@
                 a.target = "_blank";
                 a.rel = "noopener noreferrer";
             });
+            addOfficeActions(bubble, text || "");
         } else {
             bubble.textContent = text;
         }
@@ -160,18 +168,59 @@
         chat.appendChild(row);
         chat.scrollTop = chat.scrollHeight;
         lastSender = sender;
+        return bubble;
     }
 
-    function showTypingEffect() {
+    let pendingChat = null;
+    const officeAddress = "722 หมู่ 14 ตำบลศิลา อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000";
+    const officeName = "สำนักงานเทศบาลเมืองศิลา";
+    const officeContact = "https://www.sila-kk.go.th/contactus.php?menuid=13";
+    const destination = encodeURIComponent(officeName + " " + officeAddress);
+
+    function addOfficeActions(bubble, text) {
+        const isOfficeAddress = /722\s*(?:หมู่(?:ที่)?|ม\.)\s*14/.test(text);
+        const officePhones = ["043246505", "043246506"].filter(number =>
+            new RegExp(number.slice(0,3) + "[\\s-]*" + number.slice(3,6) + "[\\s-]*" + number.slice(6)).test(text)
+        );
+        if (/043[ -]?246[ -]?505[ -]+6(?!\d)/.test(text)) officePhones.push("043246506");
+        if (!isOfficeAddress && !officePhones.length) return;
+        const actions = document.createElement("div");
+        actions.className = "message-actions";
+        const addLink = (label, url) => {
+            const link = document.createElement("a");
+            link.textContent = label;
+            link.href = url;
+            if (url.startsWith("https:")) {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
+            actions.append(link);
+        };
+        if (isOfficeAddress) {
+            const map = document.createElement("iframe");
+            map.title = "แผนที่สำนักงานเทศบาลเมืองศิลา";
+            map.loading = "lazy";
+            map.src = "https://www.google.com/maps/embed?pb=%211m14%211m8%211m3%211d12502.902107644772%212d102.84348518737315%213d16.47273324325737%213m2%211i1024%212i768%214f13.1%213m3%211m2%211s0x0%3A0x3418800aeab57d05%212z4Liq4Liz4LiZ4Lix4LiB4LiH4Liy4LiZ4LmA4LiX4Lio4Lia4Liy4Lil4LmA4Lih4Li34Lit4LiH4Lio4Li04Lil4Liy%215e0%213m2%211sth%212sth%214v1629885408647%215m2%211sth%212sth";
+            actions.append(map);
+            addLink("เปิดแผนที่และนำทาง", "https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=" + destination);
+        }
+        for (const number of new Set(officePhones)) {
+            addLink("โทร " + number.slice(0, 3) + "-" + number.slice(3), "tel:+66" + number.slice(1));
+        }
+        bubble.append(actions);
+    }
+
+    function showTypingEffect(controller) {
         const row = document.createElement("div");
         row.className = "msg-row bot";
         row.id = "typing-loader";
         const avatar = document.createElement("div");
         avatar.className = "msg-avatar";
-        avatar.textContent = "🤖";
+        avatar.appendChild(document.querySelector(".header-avatar .ui-icon").cloneNode(true));
         const bubble = document.createElement("div");
         bubble.className = "bubble";
-        bubble.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+        bubble.innerHTML = `<span role="status">กำลังหาคำตอบ</span><div class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></div><button class="chat-action" type="button">หยุดรอ</button>`;
+        bubble.querySelector("button").addEventListener("click", () => controller.abort());
         row.appendChild(avatar);
         row.appendChild(bubble);
         chat.appendChild(row);
@@ -180,35 +229,65 @@
     }
 
     async function handleChatRequest(text) {
+        if (pendingChat) return;
+        const officeQuestion = /^(?:ขอ|อยากทราบ|รบกวนขอ|ขอทราบ)?\s*(?:ที่อยู่|แผนที่|พิกัด|เบอร์(?:โทร(?:ศัพท์)?)?|โทรศัพท์|ติดต่อ)\s*(?:ของ)?\s*(?:สำนักงาน)?เทศบาล(?:เมืองศิลา|ศิลา)?(?:อยู่ที่ไหน|คืออะไร|ได้ไหม|หน่อย|ครับ|ค่ะ|คะ|\s|[?？])*$/;
+        if (officeQuestion.test(text.trim()) || /^(?:ขอ)?(?:ที่อยู่|แผนที่|พิกัด|เบอร์โทรศัพท์|เบอร์โทร|เบอร์ติดต่อ)(?:หน่อย|ได้ไหม|ครับ|ค่ะ|คะ|\s|[?？])*$/.test(text.trim()) || /^(?:สำนักงาน)?เทศบาล(?:เมืองศิลา|ศิลา)?(?:ตั้งอยู่ที่ไหน|อยู่ที่ไหน|อยู่ตรงไหน|ไปยังไง|เบอร์อะไร)(?:ครับ|คะ|ค่ะ|\s|[?？])*$/.test(text.trim())) {
+            const details = /เบอร์|โทร|ติดต่อ/.test(text)
+                ? "โทรศัพท์สำนักงานเทศบาลเมืองศิลา 043-246505 หรือ 043-246506"
+                : officeName + " ตั้งอยู่ที่ " + officeAddress;
+            addMessage(details + "\n\n[ข้อมูลการติดต่อจากเทศบาล](" + officeContact + ")", "bot");
+            return;
+        }
+        const controller = new AbortController();
+        pendingChat = controller;
+        const sendButton = document.querySelector(".btn-send");
+        sendButton.disabled = true;
         const consent = localStorage.getItem("chat_cookie_consent");
         const noSave = consent !== "accepted"; // ถ้าไม่ยินยอม ไม่บันทึกประวัติ แต่คุยได้
-        const loader = showTypingEffect();
+        const loader = showTypingEffect(controller);
         try {
             const res = await fetch(`${window.API_BASE}/chat`, {
                 method: "POST",
+                signal: controller.signal,
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
                 body: JSON.stringify({ message: text, no_save: noSave })
             });
+            if (!res.ok) throw new Error("Chat request failed");
             const data = await res.json();
-            loader.remove();
-            addMessage(data.answer, "bot");
+            if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error("Empty answer");
+            if (!controller.signal.aborted) addMessage(data.answer, "bot");
         } catch (e) {
+            const message = controller.signal.aborted ? "หยุดรอคำตอบแล้ว" : "เชื่อมต่อไม่สำเร็จ ลองส่งคำถามเดิมอีกครั้งได้ค่ะ";
+            const bubble = addMessage(message, "bot");
+            const retry = document.createElement("button");
+            retry.className = "chat-action";
+            retry.type = "button";
+            retry.textContent = "ลองอีกครั้ง";
+            retry.addEventListener("click", () => {
+                if (pendingChat) return;
+                retry.disabled = true;
+                handleChatRequest(text);
+            });
+            bubble.append(retry);
+        } finally {
             loader.remove();
-            addMessage("ขออภัยค่ะ ระบบขัดข้องชั่วคราว กรุณาลองใหม่อีกครั้ง", "bot");
+            pendingChat = null;
+            sendButton.disabled = false;
         }
     }
 
     function send() {
         const input = document.getElementById("msg");
         const text = input.value.trim();
-        if (!text) return;
+        if (!text || pendingChat) return;
         addMessage(text, "user");
         input.value = "";
         handleChatRequest(text);
     }
 
     function quickSend(text) {
+        if (pendingChat) return;
         addMessage(text, "user");
         handleChatRequest(text);
     }
@@ -218,23 +297,8 @@
         const btn = document.getElementById("toggleQuickBtn");
         const isOpen = qa.style.display === "grid";
         qa.style.display = isOpen ? "none" : "grid";
-        btn.innerHTML = isOpen ? "⬆ แสดงเมนูด่วน" : "⬇ ซ่อนเมนูด่วน";
-    }
-
-    function toggleForm() {
-        const f = document.getElementById("complaintForm");
-        f.style.display = f.style.display === "none" ? "block" : "none";
-    }
-
-    async function submitComplaint() {
-        const issue = document.getElementById("issue").value;
-        if (!issue) { alert("กรุณาระบุหัวข้อ"); return; }
-        addMessage("กำลังส่งเรื่องร้องเรียน...", "bot");
-        setTimeout(() => {
-            addMessage("✅ รับเรื่องร้องเรียนเรียบร้อยแล้วค่ะ เจ้าหน้าที่จะดำเนินการตรวจสอบโดยเร็ว", "bot");
-            toggleForm();
-            document.getElementById("issue").value = "";
-        }, 1500);
+        btn.querySelector("span").textContent = isOpen ? "แสดงเมนูด่วน" : "ซ่อนเมนูด่วน";
+        btn.setAttribute("aria-expanded", String(!isOpen));
     }
 
     function checkCookieConsent() {

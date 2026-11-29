@@ -6,7 +6,7 @@
     <title>Analytics Dashboard - Admin Panel</title>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/admin.css">
+    <link rel="stylesheet" href="/admin.css?v=20261129-actions">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -31,7 +31,7 @@
 
     <div id="sidebar">
         <div class="sidebar-brand">
-            <i class="bi bi-building-fill me-2"></i> Admin Panel
+            <i class="bi bi-building-fill me-2" aria-hidden="true"></i> สำหรับเจ้าหน้าที่
         </div>
         <a href="/admin" class="sidebar-link">
             <i class="bi bi-folder me-2"></i> จัดการเอกสาร
@@ -39,23 +39,32 @@
         <a href="/admin/stats" class="sidebar-link active">
             <i class="bi bi-bar-chart me-2"></i> สถิติการใช้งาน
         </a>
+        <a href="/stats.html#quality" class="sidebar-link"><i class="bi bi-clipboard-check" aria-hidden="true"></i> คุณภาพคำตอบ</a>
+    <button type="button" id="staffLogout" class="sidebar-link staff-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> ออกจากระบบ</button>
+    <small id="logoutStatus" role="status" class="px-3"></small>
     </div>
 
     <div id="page-content">
 
         <header class="topbar d-flex justify-content-between align-items-center">
-            <button class="btn btn-light border" onclick="toggleSidebar()">
+            <button class="btn btn-light border" type="button" id="staffMenu" aria-label="เปิดหรือปิดเมนูเจ้าหน้าที่" aria-controls="sidebar" aria-expanded="true" onclick="toggleSidebar()">
                 <i class="bi bi-list"></i>
             </button>
             <div class="text-end">
-                <span class="fw-bold d-block">Admin User</span>
-                <small class="text-muted">admin@example.com</small>
+                <span class="fw-bold d-block">เทศบาลเมืองศิลา</span>
             </div>
         </header>
 
         <div class="container-fluid mt-4 p-4">
+            <h1 class="staff-page-title">สถิติการใช้งาน</h1>
 
             <!-- Summary Cards -->
+            <div class="d-flex flex-wrap gap-2 mb-3" aria-label="ช่วงเวลา">
+                <button type="button" class="btn btn-outline-primary" onclick="setDateRange(1)">วันนี้</button>
+                <button type="button" class="btn btn-outline-primary" onclick="setDateRange(7)">7 วัน</button>
+                <button type="button" class="btn btn-outline-primary" onclick="setDateRange(30)">30 วัน</button>
+            </div>
+            <p id="statsStatus" role="status"></p>
             <div class="row g-4 mb-4">
                 <div class="col-md-4">
                     <div class="stat-card">
@@ -72,7 +81,7 @@
                     <div class="stat-card">
                         <div class="d-flex justify-content-between align-items-center">
                             <div>
-                                <h6 class="text-muted" id="labelUsers">ผู้ใช้งานวันนี้</h6>
+                                <h6 class="text-muted" id="labelUsers">บทสนทนาใหม่วันนี้</h6>
                                 <h3 id="totalUsers" class="mb-0"><span class="skeleton"></span></h3>
                             </div>
                             <i class="bi bi-people text-success fs-2"></i>
@@ -123,7 +132,7 @@
                     <div class="stat-card">
 
                             <h5 class="mb-3"><i class="bi bi-bar-chart-line-fill text-primary me-2"></i>จำนวนคำถามรายวัน</h5>
-                            <canvas id="dailyChart" height="120"></canvas>
+                            <p id="dailyChartStatus" role="status" hidden></p><canvas id="dailyChart" height="120"></canvas>
 
                     </div>
                 </div>
@@ -131,7 +140,7 @@
                     <div class="stat-card">
 
                             <h5 class="mb-3"><i class="bi bi-pie-chart-fill text-warning me-2"></i>สัดส่วนหมวดหมู่</h5>
-                            <canvas id="categoryChart" height="240"></canvas>
+                            <p id="categoryChartStatus" role="status" hidden></p><canvas id="categoryChart" height="240"></canvas>
 
                     </div>
                 </div>
@@ -139,8 +148,8 @@
 
             <!-- Users Chart -->
             <div class="stat-card">
-                <h5 class="mb-3"><i class="bi bi-people-fill text-success me-2"></i>จำนวนผู้ใช้ต่อวัน</h5>
-                <canvas id="userChart" height="100"></canvas>
+                <h5 class="mb-3"><i class="bi bi-people-fill text-success me-2"></i>บทสนทนาใหม่ต่อวัน</h5>
+                <p id="userChartStatus" role="status" hidden></p><small class="d-block text-muted mb-2">นับจากเซสชันใหม่ทุกหมวด ตัวกรองหมวดไม่มีผลกับกราฟนี้</small><canvas id="userChart" height="100"></canvas>
             </div>
 
             <!-- Top Questions Table -->
@@ -162,10 +171,27 @@
             </div>
 
         </div>
-    </div>
+    <section id="quality" class="card p-3 p-md-4 m-3" aria-labelledby="qualityHeading">
+    <h2 id="qualityHeading" class="h5">คุณภาพคำตอบ</h2>
+    <p>นำเข้าผลทดสอบที่ตรวจเทียบคำตอบและเอกสารอ้างอิงแล้ว ระบบคำนวณในเครื่องจากไฟล์ที่เลือก</p>
+    <details class="mb-3">
+        <summary>รูปแบบไฟล์ JSON และวิธีนับคะแนน</summary>
+        <p class="mt-2">แต่ละข้อระบุคำถาม ผลตรวจว่าคำตอบถูก และรหัสเอกสารที่ถูกต้องกับรหัสที่ระบบค้นได้ตามลำดับ หากไม่วัดการค้นเอกสารในข้อนั้น ให้เว้น expected และ retrieved ถ้าพบปัญหาการอ่าน PDF ให้เพิ่ม unreadable เป็นรายการชื่อไฟล์และเลขหน้า</p>
+        <pre class="text-wrap">[{"question":"คำถามทดสอบ","correct":true,"expected":["ref-a"],"retrieved":["ref-b","ref-a"],"unreadable":["คู่มือ.pdf หน้า 4"]}]</pre>
+        <p>ชุดข้อมูลนี้เป็นตัวอย่างรูปแบบไฟล์ ใช้ผลตรวจจริงเพื่อคำนวณคะแนน</p>
+    </details>
+    <label for="qualityFile" class="form-label">ไฟล์ผลตรวจ</label>
+    <input id="qualityFile" type="file" class="form-control mb-3" accept=".json,application/json">
+    <p id="qualityScores" role="status">ยังไม่มีผลทดสอบ</p>
+    <ul id="qualityMisses" class="mb-0"></ul>
+</section>
+</div>
 </div>
 
+
 <script src="/config.js"></script>
+<script src="/staff-actions.js" defer></script>
+<script src="/quality.js" defer></script>
 <script>
     const API = window.API_BASE;
 
@@ -174,13 +200,16 @@
         if (!options.headers) options.headers = {};
         if (auth) options.headers["Authorization"] = "Basic " + auth;
         options.credentials = "include";
-        return fetch(url, options);
+        return fetch(url, options).then(response => {
+            if (response.status === 401 || response.status === 403) location.assign("/login.html");
+            if (!response.ok) throw new Error("Statistics request failed");
+            return response;
+        });
     }
 
     const THEME_COLOR = '#3b82f6';
     const THEME_COLOR_LIGHT = 'rgba(59, 130, 246, 0.1)';
     const SUCCESS_COLOR = '#10b981';
-    const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
 
     let trendChart, userChart, catChart;
 
@@ -230,16 +259,16 @@
 
         if (isToday) {
             qLabel.textContent = "คำถามวันนี้";
-            uLabel.textContent = "ผู้ใช้งานวันนี้";
+            uLabel.textContent = "บทสนทนาใหม่วันนี้";
         } else if (f.start && f.end && f.start !== f.end) {
             qLabel.textContent = `คำถาม (${f.start} – ${f.end})`;
-            uLabel.textContent = `ผู้ใช้งาน (${f.start} – ${f.end})`;
+            uLabel.textContent = `บทสนทนาใหม่ (${f.start} – ${f.end})`;
         } else if (f.start) {
             qLabel.textContent = `คำถามวันที่ ${f.start}`;
-            uLabel.textContent = `ผู้ใช้งานวันที่ ${f.start}`;
+            uLabel.textContent = `บทสนทนาใหม่วันที่ ${f.start}`;
         } else {
             qLabel.textContent = "คำถามทั้งหมด";
-            uLabel.textContent = "ผู้ใช้งานทั้งหมด";
+            uLabel.textContent = "บทสนทนาใหม่ทั้งหมด";
         }
     }
 
@@ -268,14 +297,20 @@
     }
 
     async function loadTrend() {
+        chartStatus("dailyChart", "กำลังโหลดข้อมูล…");
         const f = getFilters();
         const query = new URLSearchParams({ category: f.category, start: f.start, end: f.end }).toString();
         try {
             const res = await authFetch(`${API}/analytics/last7days?${query}`);
             const data = await res.json();
-            if (!Array.isArray(data)) return;
+            if (!Array.isArray(data)) throw new Error("Invalid chart data");
 
             if (trendChart) trendChart.destroy();
+            if (!data.some(row => Number(row.count) > 0)) {
+                chartStatus("dailyChart", "ไม่มีข้อมูลในช่วงนี้");
+                return;
+            }
+            chartStatus("dailyChart", "");
             trendChart = new Chart(document.getElementById("dailyChart"), {
                 type: "line",
                 data: {
@@ -300,24 +335,30 @@
                     }
                 }
             });
-        } catch (e) { console.error("loadTrend error:", e); }
+        } catch (e) { chartStatus("dailyChart", "โหลดข้อมูลไม่สำเร็จ ลองกดแสดงผลอีกครั้ง"); }
     }
 
     async function loadUsersTrend() {
+        chartStatus("userChart", "กำลังโหลดข้อมูล…");
         const f = getFilters();
         const query = new URLSearchParams({ start: f.start, end: f.end }).toString();
         try {
             const res = await authFetch(`${API}/analytics/users?${query}`);
             const data = await res.json();
-            if (!Array.isArray(data)) return;
+            if (!Array.isArray(data)) throw new Error("Invalid chart data");
 
             if (userChart) userChart.destroy();
+            if (!data.some(row => Number(row.users) > 0)) {
+                chartStatus("userChart", "ไม่มีข้อมูลในช่วงนี้");
+                return;
+            }
+            chartStatus("userChart", "");
             userChart = new Chart(document.getElementById("userChart"), {
                 type: "bar",
                 data: {
                     labels: data.map(d => d.date),
                     datasets: [{
-                        label: "ผู้ใช้ต่อวัน",
+                        label: "บทสนทนาใหม่ต่อวัน",
                         data: data.map(d => d.users),
                         backgroundColor: SUCCESS_COLOR,
                         borderRadius: 6
@@ -332,7 +373,7 @@
                     }
                 }
             });
-        } catch (e) { console.error("loadUsersTrend error:", e); }
+        } catch (e) { chartStatus("userChart", "โหลดข้อมูลไม่สำเร็จ ลองกดแสดงผลอีกครั้ง"); }
     }
 
     async function loadTopQuestions() {
@@ -366,54 +407,103 @@
     }
 
     async function loadCategoryChart() {
+        chartStatus("categoryChart", "กำลังโหลดข้อมูล…");
         const f = getFilters();
         const query = new URLSearchParams({ start: f.start, end: f.end }).toString();
         try {
             const res = await authFetch(`${API}/analytics/category-breakdown?${query}`);
             const data = await res.json();
-            if (!Array.isArray(data)) return;
+            if (!Array.isArray(data)) throw new Error("Invalid chart data");
 
             if (catChart) catChart.destroy();
+            if (!data.some(row => Number(row.count) > 0)) {
+                chartStatus("categoryChart", "ไม่มีข้อมูลในช่วงนี้");
+                return;
+            }
+            data.sort((a, b) => b.count - a.count);
+            chartStatus("categoryChart", "");
             catChart = new Chart(document.getElementById("categoryChart"), {
-                type: "doughnut",
+                type: "bar",
                 data: {
                     labels: data.map(d => d.category),
                     datasets: [{
                         data: data.map(d => d.count),
-                        backgroundColor: PIE_COLORS,
+                        backgroundColor: THEME_COLOR,
                         borderWidth: 0
                     }]
                 },
                 options: {
                     responsive: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { font: { family: 'Sarabun' }, boxWidth: 12 }
-                        }
-                    }
+                    indexAxis: 'y',
+                    scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+                    plugins: { legend: { display: false } }
                 }
             });
-        } catch (e) { console.error("loadCategoryChart error:", e); }
+        } catch (e) { chartStatus("categoryChart", "โหลดข้อมูลไม่สำเร็จ ลองกดแสดงผลอีกครั้ง"); }
     }
 
-    function loadAll() {
-        loadSummary();
-        loadTrend();
-        loadTopQuestions();
-        loadUsersTrend();
-        loadCategoryChart();
+    function chartStatus(id, message) {
+        const status = document.getElementById(id + "Status");
+        status.textContent = message;
+        status.hidden = !message;
+        document.getElementById(id).hidden = Boolean(message);
+    }
+
+    let loadingStats = false;
+    async function loadAll() {
+        if (loadingStats) return;
+        const filters = getFilters();
+        const status = document.getElementById("statsStatus");
+        if (filters.start && filters.end && filters.start > filters.end) {
+            status.textContent = "วันที่เริ่มต้นต้องมาก่อนหรือเป็นวันเดียวกับวันที่สิ้นสุด";
+            return;
+        }
+        loadingStats = true;
+        const controls = document.querySelectorAll('button[onclick^="setDateRange"], button[onclick="loadAll()"], #startDate, #endDate, #categoryFilter');
+        controls.forEach(control => control.disabled = true);
+        status.textContent = "กำลังโหลดสถิติ…";
+        try {
+            const results = await Promise.allSettled([loadSummary(), loadTrend(), loadTopQuestions(), loadUsersTrend(), loadCategoryChart()]);
+            status.textContent = results.some(result => result.status === "rejected") ? "โหลดสถิติบางส่วนไม่สำเร็จ" : "";
+        } finally {
+            loadingStats = false;
+            controls.forEach(control => control.disabled = false);
+        }
+    }
+
+    function setDateRange(days, refresh = true) {
+        const format = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Bangkok" });
+        const today = new Date();
+        document.getElementById("endDate").value = format.format(today);
+        document.getElementById("startDate").value = format.format(new Date(today.getTime() - (days - 1) * 86400000));
+        if (refresh) loadAll();
+    }
+
+    const staffSidebar = document.getElementById("sidebar");
+    const staffMenu = document.getElementById("staffMenu");
+    const mobileStaff = window.matchMedia("(max-width: 767px)");
+
+    function setStaffMenu(open) {
+        staffSidebar.classList.toggle("collapsed", !open);
+        staffSidebar.inert = !open;
+        staffMenu.setAttribute("aria-expanded", String(open));
     }
 
     function toggleSidebar() {
-        document.getElementById("sidebar").classList.toggle("collapsed");
+        setStaffMenu(staffSidebar.classList.contains("collapsed"));
     }
 
+    setStaffMenu(!mobileStaff.matches);
+    mobileStaff.addEventListener("change", () => setStaffMenu(!mobileStaff.matches));
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileStaff.matches && !staffSidebar.inert) {
+            setStaffMenu(false);
+            staffMenu.focus();
+        }
+    });
+
     // ---- Initialize ----
-    // ตั้งค่า default date = วันนี้
-    const todayStr = new Date().toISOString().split("T")[0];
-    document.getElementById("startDate").value = todayStr;
-    document.getElementById("endDate").value = todayStr;
+    setDateRange(7, false);
 
     // โหลด categories ก่อน แล้วโหลดข้อมูล
     loadCategoriesList().then(() => loadAll());

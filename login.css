@@ -1,13 +1,13 @@
 
 :root {
-    --bg:        hsl(0, 0%, 100%);
+    --bg:        #eaf3ff;
     --panel:     #ffffff;
-    --border:    rgba(255,255,255,0.07);
-    --accent:    #3b82f6;
-    --accent2:   #60a5fa;
+    --border:    #d6e2f1;
+    --accent:    #205aaa;
+    --accent2:   #194984;
     --glow:      rgba(59,130,246,0.18);
     --glow2:     rgba(59,130,246,0.08);
-    --text:      #000000;
+    --text:      #152b4c;
     --text-dim:  #69717c;
     --text-muted:#475569;
     --error:     #ef4444;
@@ -22,7 +22,7 @@ html, body {
     font-family: 'Sarabun', sans-serif;
     background: var(--bg);
     color: var(--text);
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
 /* ─── ANIMATED GRID BACKGROUND ─── */
@@ -116,7 +116,7 @@ html, body {
     align-items: center;
     justify-content: center;
     width: 60px; height: 60px;
-    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    background: linear-gradient(135deg, #1e40af, #205aaa);
     border-radius: 16px;
     font-size: 26px;
     margin-bottom: 20px;
@@ -244,7 +244,7 @@ html, body {
 /* ─── SUBMIT BTN ─── */
 .btn-login {
     width: 100%;
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    background: var(--accent);
     border: none;
     border-radius: 10px;
     padding: 13px;
@@ -374,3 +374,14 @@ html, body {
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.bg-grid, .orb { display: none; }
+.scene { min-height: 100dvh; }
+.card { position: relative; box-shadow: 0 16px 44px rgba(35,74,128,.13); animation: none; opacity: 1; transform: none; }
+.logo-wrap { color: #152b4c; background: #ffd38a; box-shadow: none; animation: none; }
+.card-title { font-family: 'Sarabun', sans-serif; }
+@media (max-width: 480px) {
+    .scene { padding: 12px; }
+    .card { padding: 24px 20px; }
+    .card-header { margin-bottom: 24px; }
+}
