@@ -180,6 +180,7 @@
     }
 
     let pendingChat = null;
+    const recentTurns = [];
     const officeAddress = "722 หมู่ 14 ตำบลศิลา อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000";
     const officeName = "สำนักงานเทศบาลเมืองศิลา";
     const officeContact = "https://www.sila-kk.go.th/contactus.php?menuid=13";
@@ -259,12 +260,16 @@
                 signal: controller.signal,
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
-                body: JSON.stringify({ message: text, no_save: noSave })
+                body: JSON.stringify({ message: text, no_save: noSave, recent: noSave ? recentTurns : undefined })
             });
             if (!res.ok) throw new Error("Chat request failed");
             const data = await res.json();
             if (typeof data.answer !== "string" || !data.answer.trim()) throw new Error("Empty answer");
-            if (!controller.signal.aborted) addMessage(data.answer, "bot");
+            if (!controller.signal.aborted) {
+                recentTurns.push({ role: "user", content: text }, { role: "assistant", content: data.answer });
+                if (recentTurns.length > 8) recentTurns.splice(0, recentTurns.length - 8);
+                addMessage(data.answer, "bot");
+            }
         } catch (e) {
             const message = controller.signal.aborted ? "หยุดรอคำตอบแล้ว" : "เชื่อมต่อไม่สำเร็จ ลองส่งคำถามเดิมอีกครั้งได้ค่ะ";
             const bubble = addMessage(message, "bot");
