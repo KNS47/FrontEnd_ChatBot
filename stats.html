@@ -194,11 +194,9 @@
 <script src="/quality.js" defer></script>
 <script>
     const API = window.API_BASE;
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
     function authFetch(url, options = {}) {
-        const auth = sessionStorage.getItem("admin_auth");
-        if (!options.headers) options.headers = {};
-        if (auth) options.headers["Authorization"] = "Basic " + auth;
         options.credentials = "include";
         return fetch(url, options).then(response => {
             if (response.status === 401 || response.status === 403) location.assign("/login.html");
@@ -395,9 +393,9 @@
                     <tr>
                         <td>
                             <span class="badge bg-light text-muted border me-2">${i + 1}</span>
-                            ${d.question}
+                            ${esc(d.question)}
                         </td>
-                        <td class="text-center fw-bold">${d.count}</td>
+                        <td class="text-center fw-bold">${esc(d.count)}</td>
                     </tr>
                 `;
             });

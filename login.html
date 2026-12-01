@@ -227,11 +227,9 @@ async function login() {
     });
 
     if (res.ok || res.status === 200) {
-      // สำเร็จ - เก็บ credentials ไว้ใน sessionStorage แล้ว redirect
-      sessionStorage.setItem("admin_auth", btoa(`${username}:${password}`));
+      // สำเร็จ - ใช้ session cookie จาก backend แล้ว redirect
       saveState({ attempts: 0, lockedUntil: 0 });
 
-      // Redirect พร้อม credentials
       window.location.href = "/admin.html";
 
     } else if (res.status === 401) {

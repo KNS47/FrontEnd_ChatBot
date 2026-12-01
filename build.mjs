@@ -18,6 +18,7 @@ if (local) {
     writeFileSync(output + '/static/config.js', 'window.API_BASE = ' + JSON.stringify(url.origin) + ';\n');
 }
 const routes = [
+    { src: '/(.*)', headers: { 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' }, continue: true },
     { src: '^/$', dest: '/index.html' },
     { src: '^/admin/?$', dest: '/admin.html' },
     { src: '^/api/login/?$', dest: '/login.html' },

@@ -184,19 +184,21 @@
             const category = doc.category;
             const ext = displayName.split('.').pop().toUpperCase();
 
+            const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
             const row = document.createElement("tr");
             row.innerHTML = `
                 <td>
                     <div class="d-flex align-items-center">
                         <i class="bi bi-file-earmark-pdf-fill pdf-icon"></i>
                         <div>
-                            <div class="fw-bold text-dark">${displayName}</div>
+                            <div class="fw-bold text-dark">${esc(displayName)}</div>
                             <small class="text-muted">ขนาด: -</small>
                         </div>
                     </div>
                 </td>
                 <td class="text-center">
-                    <span class="badge bg-light text-dark border">${ext}</span>
+                    <span class="badge bg-light text-dark border">${esc(ext)}</span>
                 </td>
                 <td class="text-center">
                     <span class="text-secondary">${category}</span>
