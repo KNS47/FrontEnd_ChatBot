@@ -104,7 +104,7 @@
 </div>
 <script src="/config.js"></script>
 <script>
-/* ─── RATE LIMIT / LOCKOUT ─── */
+/* RATE LIMIT / LOCKOUT */
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_MS   = 5 * 60 * 1000; // 5 นาที
 const STORAGE_KEY  = "admin_login_state";
@@ -155,7 +155,7 @@ function startLockoutUI(until) {
   }, 500);
 }
 
-/* ─── UI HELPERS ─── */
+/* UI HELPERS */
 function showError(msg) {
   const box = document.getElementById("errorBox");
   document.getElementById("errorMsg").textContent = msg;
@@ -199,7 +199,7 @@ function togglePw() {
   btn.querySelector("use").setAttribute("href", show ? "#login-eye-off" : "#login-eye");
 }
 
-/* ─── LOGIN ─── */
+/* LOGIN */
 async function login() {
   if (checkLockout()) return;
 
@@ -227,7 +227,7 @@ async function login() {
     });
 
     if (res.ok || res.status === 200) {
-      // ✅ สำเร็จ — เก็บ credentials ไว้ใน sessionStorage แล้ว redirect
+      // สำเร็จ - เก็บ credentials ไว้ใน sessionStorage แล้ว redirect
       sessionStorage.setItem("admin_auth", btoa(`${username}:${password}`));
       saveState({ attempts: 0, lockedUntil: 0 });
 
@@ -235,7 +235,7 @@ async function login() {
       window.location.href = "/admin.html";
 
     } else if (res.status === 401) {
-      // ❌ ผิด password
+      // ผิด password
       const state = getState();
       state.attempts = (state.attempts || 0) + 1;
 
@@ -265,7 +265,7 @@ async function login() {
   setLoading(false);
 }
 
-/* ─── INIT ─── */
+/* INIT */
 checkLockout();
 updateAttemptInfo();
 
