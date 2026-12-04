@@ -381,9 +381,14 @@
         backdrop.classList.toggle("active", !isHidden);
     }
 
+    if (localStorage.getItem("chat_cookie_consent") === "accepted") {
+        loadHistory();
+    } else {
+        fetch(`${window.API_BASE}/health`, { cache: "no-store", credentials: "omit" }).catch(() => {});
+    }
+
     window.onload = () => {
         checkCookieConsent();
-        loadHistory();
 
         // ปิด sidebar อัตโนมัติตอนเปิดหน้าบนมือถือ
         if (window.innerWidth <= 768) {
